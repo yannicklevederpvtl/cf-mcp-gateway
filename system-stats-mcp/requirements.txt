@@ -1,0 +1,4 @@
+# Pinned for CF python_buildpack; bump with: uv add … / sync
+fastmcp>=3.2.0
+fastapi>=0.115.0
+psutil>=7.0.0

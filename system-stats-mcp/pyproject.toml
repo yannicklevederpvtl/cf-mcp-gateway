@@ -1,0 +1,10 @@
+[project]
+name = "mcp-minimal"
+version = "0.1.0"
+description = "SystemStats FastMCP + FastAPI for Cloud Foundry / gateway tests"
+requires-python = ">=3.10"
+dependencies = [
+  "fastmcp>=3.2.0",
+  "fastapi>=0.115.0",
+  "psutil>=7.0.0",
+]

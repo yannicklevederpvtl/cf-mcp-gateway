@@ -1,0 +1,4 @@
+# Use the Python that received `pip install -r requirements.txt`. Plain `python` can be
+# the system image interpreter (no site-packages for deps) if profile.d is not applied.
+# If this path fails, run: cf ssh my-mcp -c "ls -la /home/vcap/deps/0/bin/"
+web: /home/vcap/deps/0/bin/python main.py

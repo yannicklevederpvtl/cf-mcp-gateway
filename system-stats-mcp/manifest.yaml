@@ -1,0 +1,23 @@
+# PREFERRED:  cd mcp-app && cf push -f manifest.yaml
+#
+# If you use "cf push -f mcp-app/manifest.yaml" from the *repo parent*, the manifest
+# "path" may resolve to the wrong app directory (entire monorepo), and mcp-app/.cfignore
+# is ignored. Always "cd mcp-app" or set path: mcp-app in a root-level manifest.
+#
+# Local: uv sync && uv run python main.py
+#
+# ModuleNotFoundError (fastmcp): see mcp-app/Procfile — must use /home/vcap/deps/0/bin/python
+
+---
+applications:
+  - name: system-stats-mcp
+    buildpacks:
+      - python_buildpack
+    path: .
+    memory: 256M
+    disk_quota: 1GB
+    health-check-type: http
+    health-check-http-endpoint: /health
+    # env:
+      # Set by the platform; default for local: 8080 in main.py
+      # PORT: 8080

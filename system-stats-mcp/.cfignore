@@ -1,0 +1,19 @@
+# CF upload filter (used by `cf push`). .gitignore is NOT applied unless you use a plugin.
+# Without this, a local .venv/ (100+ MB) is uploaded, staging droplets are huge, cells can
+# run out of disk during extract, and the app may start with a broken or wrong site-packages.
+#
+# Exclude pyproject/uv so the buildpack only stages from requirements.txt. If pyproject.toml
+# is present, some buildpacks may run "pip install ." instead of requirements.txt, which
+# can yield ModuleNotFoundError for fastmcp at runtime.
+pyproject.toml
+uv.lock
+.venv/
+**/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
